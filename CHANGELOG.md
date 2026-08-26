@@ -8,6 +8,11 @@ semantic versioning.
 
 ### Fixed
 
+- Refactor response_template parsing to use finite state machine when processing
+  templates adding additional flexibility such as the use of nested fields. Added
+  support for shlink to External_Data configuration. Added url_shortener filter and
+  if_notempty filter to response_template.
+
 - Startup config-lint findings now go to the log file. They were printed to stderr
   before the bot (and therefore its logger) existed, so under systemd they reached
   only the journal and never `logs/meshcore_bot.log`. The linter had correctly
